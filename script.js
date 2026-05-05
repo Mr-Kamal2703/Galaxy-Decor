@@ -150,6 +150,8 @@ const adminCredentials = {
   password: "Galaxy@123",
 };
 
+document.documentElement.classList.add("js");
+
 function cloneData(value) {
   return JSON.parse(JSON.stringify(value));
 }
@@ -517,6 +519,42 @@ function bindAdminActions() {
   syncAdminState();
 }
 
+function bindMobileNav() {
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const navLinks = document.querySelector(".nav-links");
+  if (!navToggle || !navLinks) {
+    return;
+  }
+
+  function setMenuOpen(isOpen) {
+    navLinks.classList.toggle("is-open", isOpen);
+    navToggle.classList.toggle("is-open", isOpen);
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  navToggle.addEventListener("click", () => {
+    setMenuOpen(!navLinks.classList.contains("is-open"));
+  });
+
+  navLinks.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setMenuOpen(false);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 820) {
+      setMenuOpen(false);
+    }
+  });
+}
+
 function activateReveal() {
   const revealItems = document.querySelectorAll(".reveal");
 
@@ -542,5 +580,6 @@ function activateReveal() {
   revealItems.forEach((item) => observer.observe(item));
 }
 
+bindMobileNav();
 bindAdminActions();
 renderSite();
