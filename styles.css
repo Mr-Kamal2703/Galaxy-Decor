@@ -28,6 +28,7 @@ body {
   min-height: 100vh;
   font-family: "Manrope", sans-serif;
   color: var(--text);
+  overflow-x: clip;
   background:
     radial-gradient(circle at top left, rgba(126, 161, 191, 0.18), transparent 30%),
     radial-gradient(circle at 80% 15%, rgba(196, 138, 122, 0.12), transparent 24%),
@@ -48,6 +49,24 @@ body::before {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+li,
+span,
+a,
+button {
+  overflow-wrap: anywhere;
 }
 
 .page-shell {
@@ -89,6 +108,7 @@ a {
   justify-content: space-between;
   gap: 20px;
   padding-bottom: 36px;
+  flex-wrap: wrap;
 }
 
 .brand {
@@ -131,6 +151,7 @@ a {
   align-items: center;
   gap: 18px;
   flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .nav-links a {
@@ -181,6 +202,7 @@ a {
   border: 1px solid var(--line);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  min-width: 0;
 }
 
 .hero-copy {
@@ -201,7 +223,7 @@ a {
 .hero-copy-main {
   display: grid;
   align-content: start;
-  gap: 10px;
+  gap: 14px;
   min-width: 0;
 }
 
@@ -266,6 +288,10 @@ h3 {
   color: var(--muted);
   line-height: 1.75;
   font-size: 1rem;
+}
+
+.hero-text {
+  max-width: 62ch;
 }
 
 .hero-actions,
@@ -408,6 +434,7 @@ h3 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 18px;
+  align-content: start;
 }
 
 .metric {
@@ -752,21 +779,19 @@ h3 {
 @media (max-width: 1080px) {
   .hero-grid,
   .experience-panel,
-  .visit-layout,
+  .visit-layout {
+    grid-template-columns: 1fr;
+  }
+
   .collection-grid,
   .service-grid,
   .category-grid,
   .reviews-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .gallery-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .collection-grid .collection-card:last-child,
-  .service-grid .service-card:last-child {
-    grid-column: span 2;
+  .showcase-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -795,11 +820,25 @@ h3 {
     align-items: flex-start;
   }
 
+  .brand {
+    max-width: 100%;
+  }
+
   .nav-links {
     width: 100%;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .nav-links a,
+  .admin-toggle {
+    display: inline-flex;
+    width: 100%;
+    justify-content: center;
   }
 
   .admin-panel {
+    width: 100%;
     padding: 10px;
   }
 
@@ -818,7 +857,8 @@ h3 {
   }
 
   .hero-copy-grid,
-  .hero-highlights {
+  .hero-highlights,
+  .showcase-stack {
     grid-template-columns: 1fr;
   }
 
@@ -828,6 +868,10 @@ h3 {
 
   .hero-copy-side {
     gap: 14px;
+  }
+
+  .hero-copy-main {
+    gap: 12px;
   }
 
   .hero-copy-main .eyebrow {
@@ -844,11 +888,6 @@ h3 {
     font-size: clamp(2.2rem, 10vw, 3.1rem);
   }
 
-  .collection-grid .collection-card:last-child,
-  .service-grid .service-card:last-child {
-    grid-column: auto;
-  }
-
   .showcase-main {
     min-height: 240px;
   }
@@ -860,5 +899,93 @@ h3 {
 
   .admin-list-item {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-shell {
+    width: min(100% - 12px, 100%);
+    margin: 6px auto;
+    border-radius: 20px;
+  }
+
+  .hero,
+  .section,
+  .footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero {
+    padding-top: 18px;
+    padding-bottom: 36px;
+  }
+
+  .topbar {
+    padding-bottom: 22px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    font-size: 1.6rem;
+  }
+
+  .hero-copy,
+  .hero-showcase,
+  .visit-card,
+  .hours-card,
+  .collection-copy,
+  .service-card,
+  .category-card,
+  .review-card {
+    padding: 18px;
+  }
+
+  .showcase-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .collection-visual {
+    min-height: 220px;
+  }
+
+  .hero-highlights {
+    gap: 10px;
+  }
+
+  .hero-highlights li {
+    padding: 16px 16px 16px 36px;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 13vw, 3.4rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  h3 {
+    font-size: 1.7rem;
+  }
+
+  .visit-actions,
+  .admin-protected-actions {
+    gap: 10px;
+  }
+
+  .visit-actions .button,
+  .admin-panel .button {
+    width: 100%;
+  }
+
+  .admin-panel {
+    padding: 0;
+  }
+
+  .admin-panel-inner {
+    border-radius: 0;
+    min-height: 100vh;
   }
 }

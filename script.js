@@ -161,6 +161,15 @@ function parseLines(value) {
     .filter(Boolean);
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 function loadStoreData() {
   const stored = localStorage.getItem(storageKey);
   if (!stored) {
@@ -211,6 +220,8 @@ function fillStaticText() {
   document.querySelector("[data-hero-eyebrow]").textContent =
     storeData.hero.eyebrow;
   document.querySelector("[data-hero-title]").textContent = storeData.hero.title;
+  document.querySelector("[data-hero-description]").textContent =
+    storeData.hero.description;
 }
 
 function renderList(containerSelector, items, renderItem) {
@@ -224,7 +235,7 @@ function renderSite() {
   renderList(
     "[data-hero-highlights]",
     storeData.hero.highlights,
-    (item) => `<li>${item}</li>`
+    (item) => `<li>${escapeHtml(item)}</li>`
   );
 
   renderList(
@@ -232,8 +243,8 @@ function renderSite() {
     storeData.metrics,
     (metric) => `
       <article class="showcase-card">
-        <span class="metric">${metric.value}</span>
-        <p>${metric.text}</p>
+        <span class="metric">${escapeHtml(metric.value)}</span>
+        <p>${escapeHtml(metric.text)}</p>
       </article>
     `
   );
@@ -243,10 +254,10 @@ function renderSite() {
     storeData.collections,
     (collection) => `
       <article class="collection-card reveal">
-        <div class="collection-visual ${collection.visualClass}"></div>
+        <div class="collection-visual ${escapeHtml(collection.visualClass)}"></div>
         <div class="collection-copy">
-          <h3>${collection.title}</h3>
-          <p>${collection.description}</p>
+          <h3>${escapeHtml(collection.title)}</h3>
+          <p>${escapeHtml(collection.description)}</p>
         </div>
       </article>
     `
@@ -258,8 +269,8 @@ function renderSite() {
     (category, index) => `
       <article class="category-card reveal">
         <span class="category-number">${String(index + 1).padStart(2, "0")}</span>
-        <h3>${category.title}</h3>
-        <p>${category.description}</p>
+        <h3>${escapeHtml(category.title)}</h3>
+        <p>${escapeHtml(category.description)}</p>
       </article>
     `
   );
@@ -269,8 +280,8 @@ function renderSite() {
     storeData.services,
     (service) => `
       <article class="service-card reveal">
-        <h3>${service.title}</h3>
-        <p>${service.description}</p>
+        <h3>${escapeHtml(service.title)}</h3>
+        <p>${escapeHtml(service.description)}</p>
       </article>
     `
   );
@@ -280,9 +291,9 @@ function renderSite() {
     storeData.reviews,
     (review) => `
       <article class="review-card reveal">
-        <div class="stars">${review.rating}</div>
-        <p>${review.text}</p>
-        <span class="reviewer">${review.author}</span>
+        <div class="stars">${escapeHtml(review.rating)}</div>
+        <p>${escapeHtml(review.text)}</p>
+        <span class="reviewer">${escapeHtml(review.author)}</span>
       </article>
     `
   );
@@ -291,7 +302,7 @@ function renderSite() {
     "[data-hours]",
     storeData.hours,
     (item) => `
-      <li><span>${item.day}</span><strong>${item.time}</strong></li>
+      <li><span>${escapeHtml(item.day)}</span><strong>${escapeHtml(item.time)}</strong></li>
     `
   );
 
@@ -306,8 +317,8 @@ function hydrateAdminLists() {
     (category, index) => `
       <div class="admin-list-item">
         <div>
-          <strong>${category.title}</strong>
-          <p>${category.description}</p>
+          <strong>${escapeHtml(category.title)}</strong>
+          <p>${escapeHtml(category.description)}</p>
         </div>
         <button type="button" class="admin-delete" data-delete-category="${index}">Delete</button>
       </div>
@@ -320,8 +331,8 @@ function hydrateAdminLists() {
     (review, index) => `
       <div class="admin-list-item">
         <div>
-          <strong>${review.author} | ${review.rating}</strong>
-          <p>${review.text}</p>
+          <strong>${escapeHtml(review.author)} | ${escapeHtml(review.rating)}</strong>
+          <p>${escapeHtml(review.text)}</p>
         </div>
         <button type="button" class="admin-delete" data-delete-review="${index}">Delete</button>
       </div>
